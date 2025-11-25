@@ -1,0 +1,77 @@
+<p>control-flow works!</p>
+
+<table>
+  <tr>
+    <td>
+      @if (isVisibleParagraph) {
+      <p>This is Sample of Paraghrap</p>
+      }
+    </td>
+    <td>
+      <button (click)="ShowParagraph()">Show</button>
+    </td>
+    <td>
+      <button (click)="hideParagraph()">Hide</button>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      @if(startMonthName == 'jan'){
+      <span>January</span>
+      }@else if (startMonthName == 'feb') {
+      <span>February</span>
+      }@else{
+      <span>Other Month</span>
+      }
+    </td>
+    <td>
+      <input type="text" [(ngModel)]="startMonthName" />
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <ul>
+        @for (city of citList; track $index) {
+        <li>{{ city }}</li>
+        }
+      </ul>
+    </td>
+    <td>
+      <select name="" id="">
+        @for (city of citList; track $index) {
+        <option value="{{ city }}">{{ city }}</option>
+        }
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <table>
+        <thead>
+          <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of studentList; track student.id) {
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>
+              @if (student.isActive) {
+              <span>Active</span>
+              } @else {
+              <span>Inactive</span>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
