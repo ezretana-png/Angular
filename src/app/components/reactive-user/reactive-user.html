@@ -1,0 +1,100 @@
+<div class="row">
+  <div class="col-7">
+    <div class="car">
+      <div class="car-header bg-success">User List</div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>
+            <th>Sr No</th>
+            <th>EmailId</th>
+            <th>FullName</th>
+            <th>MobileNo</th>
+            <th>Password</th>
+            <th>Action</th>
+          </thead>
+          <tbody>
+            @for (item of userList(); track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ item.emailId }}</td>
+              <td>{{ item.fullName }}</td>
+              <td>{{ item.mobileNo }}</td>
+              <td>{{ item.password }}</td>
+              <td>
+                <!-- <button class="btn btn-primary btn-sm" (click)="onEdit(item)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="onDelete(item.userId)">
+                  Delete
+                </button> -->
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-5">
+    <div class="car">
+      <div class="car-header bg-success">New User</div>
+      <div class="card-body">
+        <form [formGroup]="userForm">
+          <div class="row">
+            <div class="col-6">
+              <label for=""> Email </label>
+              <input type="text" formControlName="emailId" class="form-control" name="" id="" />
+              @if (userForm.controls['emailId'].touched) {
+              <div class="text-danger">
+                @if (userForm.controls['emailId'].errors?.['required']) {
+                <span> This is Required</span>
+                } @else if (userForm.controls['emailId'].errors?.['email']) {
+                <span> Incorrect Email</span>
+                } @else if (userForm.controls['emailId'].errors?.['minLength']) {
+                <span> Min 5 char needed</span>
+                }
+              </div>
+              }
+            </div>
+            <div class="col-6">
+              <label for=""> Password </label>
+              <input type="text" formControlName="password" class="form-control" name="" id="" />
+              @if (userForm.controls['password'].touched) {
+              <div class="text-danger">
+                @if (userForm.controls['password'].errors?.['required']) {
+                <span> This is Required</span>
+                }@else if (userForm.controls['password'].errors?.['minlength']) {
+                <span> Min 4 char needed</span>
+                }
+              </div>
+              }
+            </div>
+            <div class="col-6">
+              <label for="">Full Name </label>
+              <input type="text" formControlName="fullName" class="form-control" name="" id="" />
+            </div>
+            <div class="col-6">
+              <label for="">Mobile Number </label>
+              <input type="text" formControlName="mobileNo" class="form-control" name="" id="" />
+            </div>
+          </div>
+        </form>
+        <div class="row">
+          <!-- <div class="col-6 text-center">
+            <button class="btn btn-secondary" (click)="onReset()">Reset</button>
+          </div> -->
+          <div class="col-6 text-center">
+            <button class="btn btn-success" [disabled]="userForm.invalid" (click)="onSaveUser()">
+              Save
+            </button>
+            <!-- {{ userObj.userId }}
+            @if (userObj.userId == 0) {
+            <button class="btn btn-success" (click)="onSaveUser()">Save</button>
+
+            } @else {
+            <button class="btn btn-success" (click)="onUpdateUser()">Update</button>
+            } -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

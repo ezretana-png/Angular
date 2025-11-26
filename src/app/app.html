@@ -1,1 +1,56 @@
-<app-control-flow></app-control-flow>
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Home</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mynavbar">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="login">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="admin">Admin</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="controlFlow">controlFlow</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="attDirective">Directive</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="getAPI">Get API</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="User">Users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="ReactiveUser">Reactive-users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="pipeEx">Pipes</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <!-- @if (loggedUserName == '') {
+        <button class="btn btn-primary" routerLink="login" type="button">Login</button>
+        }@else {
+        <button class="btn btn-warning" type="button">{{ loggedUserName }}</button>
+        <button class="btn btn-primary" (click)="onLogOut()" type="button">Logout</button>
+        } -->
+      </form>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>

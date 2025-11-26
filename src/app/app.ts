@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { ControlFlow } from './components/control-flow/control-flow';
+import { Layout } from './components/layout/layout';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [ControlFlow],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

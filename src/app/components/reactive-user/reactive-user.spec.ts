@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Services } from './services';
+import { ReactiveUser } from './reactive-user';
 
-describe('Services', () => {
-  let component: Services;
-  let fixture: ComponentFixture<Services>;
+describe('ReactiveUser', () => {
+  let component: ReactiveUser;
+  let fixture: ComponentFixture<ReactiveUser>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Services]
+      imports: [ReactiveUser]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Services);
+    fixture = TestBed.createComponent(ReactiveUser);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
