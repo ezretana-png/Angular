@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Master } from '../../services/master';
 // import { Services } from '../../services/services';
 
 @Component({
@@ -16,15 +17,19 @@ export class Login {
   };
 
   router = inject(Router);
-  // masterService = inject(Services);
+  masterService = inject(Master);
 
-  // onLogin() {
-  //   if (this.loginObj.userName === 'Admin' && this.loginObj.password === '12345') {
-  //     this.router.navigateByUrl('/admin');
-  //     localStorage.setItem('angular20User', 'Admin');
-  //     this.masterService.onLogin.next(true);
-  //   } else {
-  //     alert('Credenciales incorrectas');
-  //   }
-  // }
+  onLogin() {
+    debugger;
+    if (this.loginObj.userName === 'Admin' && this.loginObj.password === '12345') {
+      localStorage.setItem('angular20User', 'Admin');
+      this.router.navigateByUrl('/admin');
+
+      this.masterService.onLogin.next(true);
+    } else {
+      alert('Credenciales incorrectas');
+    }
+  }
+
+  onLogOut() {}
 }

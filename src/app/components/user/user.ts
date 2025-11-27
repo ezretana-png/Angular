@@ -28,11 +28,20 @@ export class User implements OnInit {
   }
 
   getUsers() {
-    this.http
-      .get('https://api.freeprojectapi.com/api/GoalTracker/getAllUsers')
-      .subscribe((data: any) => {
+    // this.http
+    //   .get('https://api.freeprojectapi.com/api/GoalTracker/getAllUsers')
+    //   .subscribe((data: any) => {
+    //     this.userList = data;
+    //   });
+    this.masterService.getUsers().subscribe({
+      next: (data: any) => {
+        debugger;
         this.userList = data;
-      });
+      },
+      error: (error) => {
+        alert('error ' + error.error);
+      },
+    });
   }
 
   onSaveUser() {

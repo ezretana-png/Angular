@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col-6">
+    <!-- @if(userData.hasValue()){
+    {{ userData.value() }}
+    } -->
+  </div>
+
+  <div class="com-4">
+    @if(userData.hasValue()){
+
+    <ul>
+      @for (item of userData.value(); track $index) {
+      <li>{{ item.emailId }}</li>
+      }
+    </ul>
+    }
+  </div>
+
+  <div class="com-4">
+    @if(userList.hasValue()){
+
+    <ul>
+      @for (item of userList.value(); track $index) {
+      <li>{{ item.username }}</li>
+      }
+    </ul>
+    }
+  </div>
+</div>

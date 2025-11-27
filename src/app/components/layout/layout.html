@@ -1,4 +1,4 @@
-<!-- <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Home</a>
     <button
@@ -15,19 +15,38 @@
     <div class="collapse navbar-collapse" id="mynavbar">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="login">Admin</a>
+          <a class="nav-link active" aria-current="page" routerLink="login">Login</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="admin">Link</a>
+          <a class="nav-link" routerLink="admin">Admin</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="admin">Link2</a>
+          <a class="nav-link" routerLink="controlFlow">controlFlow</a>
         </li>
         <li class="nav-item">
           <a class="nav-link disabled" aria-disabled="true">Disabled</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="attDirective">Directive</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="getAPI">Get API</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="User">Users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="ReactiveUser">Reactive-users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="pipeEx">Pipes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="resource">Resource API</a>
+        </li>
       </ul>
       <form class="d-flex" role="search">
+        {{ loggedUserName }}
         @if (loggedUserName == '') {
         <button class="btn btn-primary" routerLink="login" type="button">Login</button>
         }@else {
@@ -37,6 +56,5 @@
       </form>
     </div>
   </div>
-</nav> -->
-
+</nav>
 <router-outlet></router-outlet>
